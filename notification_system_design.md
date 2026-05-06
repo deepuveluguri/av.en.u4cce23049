@@ -108,3 +108,62 @@ Technology: WebSocket
 2. WebSocket connection created  
 3. Server pushes notifications instantly  
 4. UI updates without refresh
+# Stage 2
+
+## Recommended Database
+I recommend MongoDB.
+
+### Why MongoDB?
+- Handles large notification data efficiently
+- Flexible schema for different notification types
+- Fast reads and writes
+- Easy horizontal scaling
+
+## Collection Schema
+
+### users
+```json
+{
+  "_id": "ObjectId",
+  "studentId": 1042,
+  "name": "Deepu"
+}
+```
+
+### notifications
+```json
+{
+  "_id": "ObjectId",
+  "studentId": 1042,
+  "notificationType": "Placement",
+  "title": "Placement Update",
+  "message": "Interview scheduled",
+  "isRead": false,
+  "createdAt": "Date"
+}
+```
+
+## Challenges at Scale
+- Slow queries
+- Large storage usage
+- High concurrent requests
+
+## Solutions
+- Indexing
+- Sharding
+- Caching using Redis
+
+## Sample Queries
+
+### Insert
+```javascript
+db.notifications.insertOne({...})
+```
+
+### Fetch unread notifications
+```javascript
+db.notifications.find({
+  studentId:1042,
+  isRead:false
+})
+```
